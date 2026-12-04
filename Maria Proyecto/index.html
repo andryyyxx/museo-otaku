@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Museo Otaku · Los animes de la historia</title>
+<style>
+:root{--a1:#ff3d81;--a2:#ffb703;--bg:#fff3fa;--ink:#24123f;--card:#ffffff;--deep:#24123f}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Trebuchet MS",Verdana,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;transition:background .5s,color .5s}
+body.dark{--bg:#150b2b;--ink:#f4edff;--card:#251646;--deep:#0d0620}
+h1,h2,h3{font-family:Impact,"Arial Black",sans-serif;letter-spacing:1px;font-weight:normal;margin:0}
+button{font-family:inherit;font-weight:bold;font-size:.95rem;padding:11px 22px;border:3px solid var(--deep);border-radius:12px;background:var(--a2);color:var(--deep);cursor:pointer;box-shadow:4px 4px 0 var(--deep);transition:transform .15s,box-shadow .15s,background .5s}
+button:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--deep)}
+button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--deep)}
+body.dark button{background:#3a2470;color:#fff;border-color:var(--a2);box-shadow:4px 4px 0 var(--a1)}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 5%;background:var(--deep);color:#fff;position:sticky;top:0;z-index:10;border-bottom:4px solid var(--a1);transition:border-color .5s}
+nav b{font-family:Impact,sans-serif;font-size:1.5rem;letter-spacing:2px;color:var(--a2);transition:color .5s}
+nav a{color:#fff;text-decoration:none;margin:0 10px;font-weight:bold}
+nav a:hover{color:var(--a2)}
+.hero{position:relative;overflow:hidden;text-align:center;color:#fff;padding:90px 5% 100px;background:linear-gradient(120deg,var(--a1),var(--a2));transition:background .5s}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-conic-gradient(from 0deg at 50% 60%,#ffffff22 0 4deg,transparent 4deg 12deg)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(#0003 18%,transparent 19%) 0 0/16px 16px;opacity:.6}
+.hero>*{position:relative;z-index:1}
+.hero small{display:inline-block;background:var(--deep);padding:4px 16px;border-radius:30px;letter-spacing:3px;font-weight:bold;margin-bottom:14px}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem);text-shadow:4px 4px 0 var(--deep);transform:rotate(-2deg);margin-bottom:14px}
+.hero p{max-width:640px;margin:0 auto 26px;font-size:1.1rem;text-shadow:1px 1px 0 var(--deep)}
+.hero button{margin:6px}
+.spark{position:absolute;font-size:2rem;animation:float 4s ease-in-out infinite;z-index:1}
+@keyframes float{50%{transform:translateY(-18px) rotate(15deg)}}
+.ticker{background:var(--deep);color:var(--a2);overflow:hidden;white-space:nowrap;padding:8px 0;font-family:Impact,sans-serif;letter-spacing:2px;transition:color .5s}
+.ticker span{display:inline-block;padding-left:100%;animation:run 28s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+section{padding:60px 5%;max-width:1150px;margin:auto}
+h2{font-size:2.4rem;text-align:center;margin-bottom:6px}
+h2 span{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{text-align:center;margin:0 0 30px;opacity:.8}
+.card{background:var(--card);border:3px solid var(--deep);border-radius:18px;padding:28px;box-shadow:8px 8px 0 var(--a1);text-align:center;transition:background .5s,box-shadow .5s}
+body.dark .card{border-color:var(--a2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px}
+.anime{background:var(--card);border:3px solid var(--deep);border-radius:16px;overflow:hidden;box-shadow:6px 6px 0 var(--a2);transition:transform .25s,box-shadow .25s,background .5s}
+body.dark .anime{border-color:var(--a1)}
+.anime:hover{transform:translateY(-8px) rotate(-1.5deg);box-shadow:10px 10px 0 var(--a1)}
+.anime img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.anime div{padding:12px 14px}
+.anime h3{font-size:1.25rem}
+.anime p{margin:4px 0 8px;font-size:.88rem}
+.tag{display:inline-block;background:var(--a1);color:#fff;border-radius:20px;padding:1px 10px;font-size:.75rem;font-weight:bold;transition:background .5s}
+#texto{font-size:1.05rem;margin:0 0 18px}
+#imagen{width:min(300px,80%);aspect-ratio:2/3;object-fit:cover;border:4px solid var(--deep);border-radius:16px;box-shadow:8px 8px 0 var(--a2);transition:opacity .4s,transform .4s;display:block;margin:0 auto 16px}
+body.dark #imagen{border-color:var(--a2)}
+#imagen.fade{opacity:0;transform:scale(.9) rotate(-4deg)}
+#contador{font-family:Impact,sans-serif;font-size:4.5rem;color:var(--a1);margin:0;transition:color .5s}
+#rango{font-weight:bold;margin:0 0 16px;min-height:1.6em}
+#nombre{padding:12px 18px;border:3px solid var(--deep);border-radius:12px;font-family:inherit;font-size:1rem;width:min(320px,100%);margin:0 6px 12px 0}
+#mensaje{margin-top:12px;font-weight:bold;font-size:1.1rem;min-height:1.6em}
+.ok{color:#168a4f}.error{color:#d62839}
+body.dark .ok{color:#6dfab0}body.dark .error{color:#ff8a98}
+footer{text-align:center;padding:28px;background:var(--deep);color:#d9ccf5;border-top:4px solid var(--a1)}
+/* ===== Mejoras del proyecto integrador ===== */
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button,input,select{min-height:44px}
+:focus-visible{outline:3px solid var(--a1);outline-offset:3px}
+body.dark :focus-visible{outline-color:var(--a2)}
+.campo{padding:12px 18px;border:3px solid var(--deep);border-radius:12px;font-family:inherit;font-size:1rem;background:#fff;color:#24123f}
+body.dark .campo,body.dark #nombre{background:var(--card);color:var(--ink);border-color:var(--a2)}
+.tools{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;max-width:760px;margin:0 auto 14px}
+.tools .campoWrap{flex:1 1 320px}
+.tools .campo{width:100%}
+.tools .selWrap{flex:0 1 220px}
+.resultados{text-align:center;margin:0 0 22px;font-weight:bold;opacity:.85}
+.vacioBusq{display:none;text-align:center;font-weight:bold;padding:24px;border:3px dashed var(--a1);border-radius:16px;margin-top:10px}
+.anime .fav{width:100%;margin-top:10px;padding:8px 10px;font-size:.82rem;box-shadow:3px 3px 0 var(--deep)}
+.anime.es-fav:not(:hover){box-shadow:6px 6px 0 var(--a1)}
+.fila{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.fila .campo{width:min(380px,100%)}
+#mensajeColeccion{margin:12px 0 4px;font-weight:bold;min-height:1.6em}
+.stats{margin:6px 0 14px;font-weight:bold;opacity:.9}
+.lista{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:12px;text-align:left}
+.lista li{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;border:3px solid var(--deep);border-radius:14px;background:rgba(127,127,127,.08)}
+body.dark .lista li{border-color:var(--a1)}
+.lista li.vacio{justify-content:center;text-align:center;border-style:dashed;font-weight:bold}
+.lista .info strong{display:block;font-size:1.05rem}
+.lista .origen{font-size:.8rem;opacity:.75}
+.lista .eliminar{background:#ff5470;color:#fff;padding:8px 16px}
+body.dark .lista .eliminar{background:#7a1f3d;color:#fff}
+@media (max-width:700px){
+  nav{justify-content:center;text-align:center}
+  nav a{display:inline-block;margin:4px 8px}
+  section{padding:40px 5%}
+  h2{font-size:1.9rem}
+  .hero{padding:60px 5% 70px}
+  .spark{font-size:1.2rem}
+  .card{padding:20px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:14px}
+  .anime h3{font-size:1.05rem}
+  .anime p{font-size:.8rem}
+  #contador{font-size:3.5rem}
+  #nombre{width:100%;margin-right:0}
+  .fila button,#formulario button{width:100%}
+  .lista li{flex-direction:column;align-items:stretch;text-align:center}
+}
+@media (max-width:430px){
+  .grid{grid-template-columns:1fr}
+  .hero button{width:100%;margin:6px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>⛩ MUSEO OTAKU</b>
+  <div>
+    <a href="#sala">Sala de leyendas</a><a href="#coleccion">Mi colección</a><a href="#dia">Anime del día</a><a href="#poder">Poder otaku</a><a href="#pase">Pase VIP</a>
+    <button id="modo">Modo oscuro</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <span class="spark" style="left:8%;top:18%">✦</span><span class="spark" style="right:10%;top:22%;animation-delay:1s">★</span>
+  <span class="spark" style="left:18%;bottom:12%;animation-delay:2s">✧</span><span class="spark" style="right:20%;bottom:14%;animation-delay:.5s">✦</span>
+  <small>アニメ博物館 · EXPOSICIÓN PERMANENTE</small>
+  <h1 id="titulo">¡Bienvenido al Museo Otaku!</h1>
+  <p>Un viaje por los animes más legendarios de la historia: aventuras, rivalidades, lágrimas y escenas que nadie olvida.</p>
+  <button id="btnTitulo">Cambiar mensaje</button>
+  <button id="btnColor">Cambiar color del sitio</button>
+</header>
+
+<div class="ticker"><span>DRAGON BALL ✦ NARUTO ✦ ONE PIECE ✦ HUNTER × HUNTER ✦ FULLMETAL ALCHEMIST ✦ DEATH NOTE ✦ ATTACK ON TITAN ✦ DEMON SLAYER ✦ COWBOY BEBOP ✦ SPIRITED AWAY ✦</span></div>
+
+<section id="sobre">
+  <h2><span>Sobre el museo</span></h2>
+  <p class="sub">Cada sala es un universo distinto.</p>
+  <div class="card">
+    <p id="texto">Aquí se reúnen las series y películas que marcaron a generaciones enteras: desde los combates de Dragon Ball hasta el mar infinito de One Piece, pasando por ninjas, alquimistas y cazadores. Recorre la sala, vota por tu favorito y descubre cuál es tu nivel de poder otaku.</p>
+    <button id="btnOcultar">Ocultar</button>
+  </div>
+</section>
+
+<section id="sala">
+  <h2><span>Sala de leyendas</span></h2>
+  <p class="sub">Los 10 animes imprescindibles de la historia.</p>
+  <div class="tools">
+    <div class="campoWrap">
+      <label for="buscador" class="sr">Buscar anime</label>
+      <input type="search" id="buscador" class="campo" placeholder="🔎 Buscar por nombre, género, año o estudio" autocomplete="off">
+    </div>
+    <div class="selWrap">
+      <label for="filtroTag" class="sr">Filtrar por género</label>
+      <select id="filtroTag" class="campo"><option value="">Todos los géneros</option></select>
+    </div>
+  </div>
+  <p id="resultados" class="resultados" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+  <p id="sinResultados" class="vacioBusq">No se encontraron animes con esa búsqueda. Prueba con otra palabra o cambia el género.</p>
+</section>
+
+<section id="coleccion">
+  <h2><span>Mi colección favorita</span></h2>
+  <p class="sub">Arma tu propia lista de animes. Se guarda en tu navegador, aunque cierres la página.</p>
+  <div class="card">
+    <form id="formColeccion" class="fila" novalidate>
+      <label for="nuevoAnime" class="sr">Nombre del anime</label>
+      <input type="text" id="nuevoAnime" class="campo" placeholder="Escribe el nombre de un anime" maxlength="40" autocomplete="off">
+      <button type="submit">Agregar</button>
+    </form>
+    <div id="mensajeColeccion" role="status" aria-live="polite"></div>
+    <p id="statsColeccion" class="stats"></p>
+    <ul id="listaColeccion" class="lista"></ul>
+    <button id="btnVaciar" type="button">Vaciar colección</button>
+  </div>
+</section>
+
+<section id="dia">
+  <h2><span>Anime del día</span></h2>
+  <p class="sub">Presiona el botón y descubre otra leyenda.</p>
+  <div class="card">
+    <img id="imagen" alt="Anime del día">
+    <h3 id="nombreAnime" style="font-size:1.8rem"></h3>
+    <p id="datoAnime" style="margin:4px 0 16px"></p>
+    <button id="btnImagen">Cambiar imagen</button>
+  </div>
+</section>
+
+<section id="poder">
+  <h2><span>Mide tu poder</span></h2>
+  <p class="sub">Suma un punto por cada anime que hayas visto.</p>
+  <div class="card">
+    <p id="contador">0</p>
+    <p id="rango">Aún eres un simple humano.</p>
+    <button id="sumar">Sumar</button>
+    <button id="restar">Restar</button>
+  </div>
+</section>
+
+<section id="pase">
+  <h2><span>Pase VIP del museo</span></h2>
+  <p class="sub">Escribe tu nombre para recibir tu pase de entrada.</p>
+  <div class="card">
+    <form id="formulario">
+      <input type="text" id="nombre" placeholder="Escribe tu nombre" aria-label="Tu nombre" maxlength="30" autocomplete="off">
+      <button type="submit">Enviar</button>
+    </form>
+    <div id="mensaje" aria-live="polite"></div>
+  </div>
+</section>
+
+<footer>© 2026 Museo Otaku · Proyecto escolar de Aplicación Web · Andy Canseco pino </footer>
+
+<script>
+/* ---------- Lista de animes ----------
+   Cada anime busca su imagen en la carpeta "img/" con el nombre indicado en "img".
+   Si la imagen no existe todavía, se muestra un póster generado automáticamente. */
+const animes = [
+  {n:"Dragon Ball",            jp:"ドラゴンボール",   img:"img/dragon-ball.jpg",   dato:"1986 · Toei Animation",    tag:"Acción",     c1:"#ff9f1c", c2:"#e63946"},
+  {n:"Naruto",                 jp:"ナルト",           img:"img/naruto.jpg",        dato:"2002 · Pierrot",           tag:"Ninjas",     c1:"#ff7b00", c2:"#1d4ed8"},
+  {n:"One Piece",              jp:"ワンピース",       img:"img/one-piece.jpg",     dato:"1999 · Toei Animation",    tag:"Aventura",   c1:"#06b6d4", c2:"#ef4444"},
+  {n:"Hunter × Hunter",        jp:"ハンター×ハンター", img:"img/hunter-x-hunter.jpg",dato:"2011 · Madhouse",         tag:"Aventura",   c1:"#22c55e", c2:"#0f766e"},
+  {n:"Fullmetal Alchemist: Brotherhood", jp:"鋼の錬金術師", img:"img/fullmetal-alchemist.jpg", dato:"2009 · Bones", tag:"Fantasía", c1:"#dc2626", c2:"#f59e0b"},
+  {n:"Death Note",             jp:"デスノート",       img:"img/death-note.jpg",    dato:"2006 · Madhouse",          tag:"Suspenso",   c1:"#111827", c2:"#dc2626"},
+  {n:"Attack on Titan",        jp:"進撃の巨人",       img:"img/attack-on-titan.jpg",dato:"2013 · Wit Studio",       tag:"Épico",      c1:"#475569", c2:"#b45309"},
+  {n:"Demon Slayer",           jp:"鬼滅の刃",         img:"img/demon-slayer.jpg",  dato:"2019 · ufotable",          tag:"Espadas",    c1:"#059669", c2:"#1e293b"},
+  {n:"Cowboy Bebop",           jp:"カウボーイビバップ", img:"img/cowboy-bebop.jpg", dato:"1998 · Sunrise",          tag:"Ciencia ficción", c1:"#7c3aed", c2:"#f97316"},
+  {n:"El viaje de Chihiro",    jp:"千と千尋の神隠し", img:"img/spirited-away.jpg", dato:"2001 · Studio Ghibli",     tag:"Película",   c1:"#0ea5e9", c2:"#ec4899"}
+];
+
+function poster(a){
+  const t = a.n.length > 16 ? a.n.slice(0,16) + "…" : a.n;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a.c1}"/><stop offset="1" stop-color="${a.c2}"/></linearGradient><pattern id="p" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.2" fill="#fff" opacity=".18"/></pattern></defs><rect width="400" height="600" fill="url(#g)"/><rect width="400" height="600" fill="url(#p)"/><circle cx="200" cy="230" r="120" fill="#fff" opacity=".18"/><text x="200" y="260" font-size="86" text-anchor="middle" fill="#fff" opacity=".9">★</text><text x="200" y="420" font-size="40" font-weight="bold" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="1">${t}</text><text x="200" y="470" font-size="24" text-anchor="middle" fill="#fff">${a.jp}</text><rect x="10" y="10" width="380" height="580" fill="none" stroke="#fff" stroke-width="6"/></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+function ponerImagen(el, a){
+  el.onerror = function(){ el.onerror = null; el.src = poster(a); };
+  el.src = a.img;
+}
+
+function leer(clave){
+  try { return localStorage.getItem(clave); } catch (e) { return null; }
+}
+function guardar(clave, valor){
+  try { localStorage.setItem(clave, String(valor)); return true; } catch (e) { return false; }
+}
+
+function norm(s){
+  return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .replace(/×/g, "x").replace(/[-_.\/]/g, " ").replace(/\s+/g, " ").trim();
+}
+
+const grid = document.getElementById("grid");
+const tarjetas = [];
+animes.forEach(a => {
+  const d = document.createElement("div");
+  d.className = "anime";
+  d.innerHTML = `<img alt="${a.n}"><div><h3>${a.n}</h3><p>${a.dato}</p><span class="tag">${a.tag}</span><button type="button" class="fav">☆ Agregar a favoritos</button></div>`;
+  ponerImagen(d.querySelector("img"), a);
+  const bf = d.querySelector(".fav");
+  bf.addEventListener("click", function(){ alternarFavorito(a); });
+  grid.appendChild(d);
+  tarjetas.push({anime: a, el: d, boton: bf});
+});
+
+const buscador = document.getElementById("buscador");
+const filtroTag = document.getElementById("filtroTag");
+const resultados = document.getElementById("resultados");
+const sinResultados = document.getElementById("sinResultados");
+const generos = [];
+animes.forEach(a => { if (generos.indexOf(a.tag) === -1) generos.push(a.tag); });
+generos.sort((x, y) => x.localeCompare(y, "es"));
+generos.forEach(g => {
+  const op = document.createElement("option");
+  op.value = g;
+  op.textContent = g;
+  filtroTag.appendChild(op);
+});
+function filtrarGaleria(){
+  const q = norm(buscador.value);
+  const g = filtroTag.value;
+  let visibles = 0;
+  tarjetas.forEach(t => {
+    const a = t.anime;
+    const archivo = a.img.split("/").pop().replace(/\.[a-z]+$/i, "");
+    const base = norm(a.n + " " + a.jp + " " + a.dato + " " + a.tag + " " + archivo);
+    const coincide = base.indexOf(q) !== -1 && (g === "" || a.tag === g);
+    t.el.style.display = coincide ? "" : "none";
+    if (coincide) { visibles++; }
+  });
+  resultados.innerText = "Mostrando " + visibles + " de " + animes.length + " animes";
+  sinResultados.style.display = visibles === 0 ? "block" : "none";
+}
+buscador.addEventListener("input", filtrarGaleria);
+filtroTag.addEventListener("change", filtrarGaleria);
+filtrarGaleria();
+
+const CLAVE_COL = "otaku_coleccion";
+const listaCol = document.getElementById("listaColeccion");
+const statsCol = document.getElementById("statsColeccion");
+const msgCol = document.getElementById("mensajeColeccion");
+const formCol = document.getElementById("formColeccion");
+const inputCol = document.getElementById("nuevoAnime");
+const btnVaciar = document.getElementById("btnVaciar");
+
+function nuevoId(){ return Date.now() + "-" + Math.floor(Math.random() * 100000); }
+
+function cargarColeccion(){
+  const txt = leer(CLAVE_COL);
+  if (!txt) { return []; }
+  try {
+    const datos = JSON.parse(txt);
+    if (!Array.isArray(datos)) { return []; }
+    return datos
+      .filter(x => x && typeof x.nombre === "string" && x.nombre.trim() !== "")
+      .map(x => ({ id: x.id ? String(x.id) : nuevoId(), nombre: x.nombre, origen: x.origen === "catalogo" ? "catalogo" : "propio" }));
+  } catch (e) {
+    return [];
+  }
+}
+let coleccion = cargarColeccion();
+
+function guardarColeccion(){
+  if (!guardar(CLAVE_COL, JSON.stringify(coleccion))) {
+    mensajeCol("Aviso: tu navegador no permite guardar datos, la lista se perderá al recargar.", "error");
+  }
+}
+function mensajeCol(texto, tipo){
+  msgCol.innerText = texto;
+  msgCol.className = tipo;
+}
+function estaEnColeccion(nombre){
+  return coleccion.some(c => norm(c.nombre) === norm(nombre));
+}
+
+function agregarColeccion(nombre, origen){
+  coleccion.push({ id: nuevoId(), nombre: nombre, origen: origen });
+  guardarColeccion();
+  renderColeccion();
+}
+function eliminarColeccion(id){
+  const item = coleccion.find(c => c.id === id);
+  if (!item) { return; }
+  coleccion = coleccion.filter(c => c.id !== id);
+  guardarColeccion();
+  renderColeccion();
+  mensajeCol("Se eliminó «" + item.nombre + "» de tu colección.", "ok");
+}
+function alternarFavorito(a){
+  if (estaEnColeccion(a.n)) {
+    const item = coleccion.find(c => norm(c.nombre) === norm(a.n));
+    eliminarColeccion(item.id);
+  } else {
+    agregarColeccion(a.n, "catalogo");
+    mensajeCol("Se agregó «" + a.n + "» a tu colección.", "ok");
+  }
+}
+
+function renderColeccion(){
+  listaCol.innerHTML = "";
+  if (coleccion.length === 0) {
+    const vacio = document.createElement("li");
+    vacio.className = "vacio";
+    vacio.innerText = "Tu colección está vacía. Escribe un anime arriba o usa ☆ en la Sala de leyendas.";
+    listaCol.appendChild(vacio);
+  }
+  coleccion.forEach(item => {
+    const li = document.createElement("li");
+    const info = document.createElement("div");
+    info.className = "info";
+    const nombre = document.createElement("strong");
+    nombre.textContent = item.nombre;
+    const origen = document.createElement("span");
+    origen.className = "origen";
+    origen.textContent = item.origen === "catalogo" ? "De la Sala de leyendas" : "Agregado por ti";
+    info.appendChild(nombre);
+    info.appendChild(origen);
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "eliminar";
+    btn.textContent = "Eliminar";
+    btn.setAttribute("aria-label", "Eliminar " + item.nombre + " de mi colección");
+    btn.addEventListener("click", function(){ eliminarColeccion(item.id); });
+    li.appendChild(info);
+    li.appendChild(btn);
+    listaCol.appendChild(li);
+  });
+  const deSala = coleccion.filter(c => c.origen === "catalogo").length;
+  statsCol.innerText = "Total: " + coleccion.length + " · De la Sala de leyendas: " + deSala + " · Agregados por ti: " + (coleccion.length - deSala);
+  btnVaciar.style.display = coleccion.length === 0 ? "none" : "";
+  tarjetas.forEach(t => {
+    const en = estaEnColeccion(t.anime.n);
+    t.boton.innerText = en ? "★ En tu colección (quitar)" : "☆ Agregar a favoritos";
+    t.el.classList.toggle("es-fav", en);
+  });
+}
+
+formCol.addEventListener("submit", function(evento){
+  evento.preventDefault();
+  const txt = inputCol.value.replace(/\s+/g, " ").trim();
+  if (txt === "") { mensajeCol("Escribe el nombre de un anime.", "error"); return; }
+  if (txt.length < 3) { mensajeCol("El nombre debe tener al menos 3 caracteres.", "error"); return; }
+  if (txt.length > 40) { mensajeCol("El nombre es muy largo (máximo 40 caracteres).", "error"); return; }
+  if (!/[\p{L}\p{N}]/u.test(txt)) { mensajeCol("El nombre debe llevar letras o números.", "error"); return; }
+  const delCatalogo = animes.find(a => norm(a.n) === norm(txt));
+  const nombre = delCatalogo ? delCatalogo.n : txt;
+  if (estaEnColeccion(nombre)) { mensajeCol("Ese anime ya está en tu colección.", "error"); return; }
+  agregarColeccion(nombre, delCatalogo ? "catalogo" : "propio");
+  mensajeCol("Se agregó «" + nombre + "» a tu colección.", "ok");
+  inputCol.value = "";
+  inputCol.focus();
+});
+
+let confirmandoVaciar = false;
+let temporizadorVaciar;
+function reiniciarVaciar(){
+  confirmandoVaciar = false;
+  btnVaciar.innerText = "Vaciar colección";
+}
+btnVaciar.addEventListener("click", function(){
+  if (!confirmandoVaciar) {
+    confirmandoVaciar = true;
+    btnVaciar.innerText = "¿Seguro? Pulsa otra vez";
+    temporizadorVaciar = setTimeout(reiniciarVaciar, 3500);
+  } else {
+    clearTimeout(temporizadorVaciar);
+    reiniciarVaciar();
+    coleccion = [];
+    guardarColeccion();
+    renderColeccion();
+    mensajeCol("Se vació tu colección.", "ok");
+  }
+});
+renderColeccion();
+
+const mensajes = ["¡Bienvenido al Museo Otaku!","¡Hoy es día de maratón!","Aquí empieza tu aventura","¡Tu poder otaku está aumentando!","Plus ultra: ¡sigue recorriendo!"];
+let m = 0;
+document.getElementById("btnTitulo").addEventListener("click", function(){
+  m = (m + 1) % mensajes.length;
+  document.getElementById("titulo").innerText = mensajes[m];
+});
+
+const temas = [
+  {a1:"#ff3d81", a2:"#ffb703", bg:"#fff3fa"},
+  {a1:"#7b2ff7", a2:"#2ee6d6", bg:"#f3eeff"},
+  {a1:"#ff6b35", a2:"#ffd23f", bg:"#fff6ea"},
+  {a1:"#0096c7", a2:"#80ed99", bg:"#eafaff"},
+  {a1:"#e11d48", a2:"#a78bfa", bg:"#fff0f3"}
+];
+let t = 0;
+document.getElementById("btnColor").addEventListener("click", function(){
+  t = (t + 1) % temas.length;
+  const r = document.documentElement.style;
+  r.setProperty("--a1", temas[t].a1);
+  r.setProperty("--a2", temas[t].a2);
+  if(!document.body.classList.contains("dark")) document.body.style.backgroundColor = temas[t].bg;
+  guardar("otaku_tema", t);
+});
+
+const btnOcultar = document.getElementById("btnOcultar");
+const texto = document.getElementById("texto");
+btnOcultar.addEventListener("click", function(){
+  if (texto.style.display === "none") {
+    texto.style.display = "block";
+    btnOcultar.innerText = "Ocultar";
+  } else {
+    texto.style.display = "none";
+    btnOcultar.innerText = "Mostrar";
+  }
+});
+
+let numero = 0;
+const contador = document.getElementById("contador");
+const rango = document.getElementById("rango");
+function actualizar(){
+  contador.innerText = numero;
+  rango.innerText = numero === 0 ? "Aún eres un simple humano."
+    : numero < 4 ? "Nivel: aprendiz de ninja."
+    : numero < 8 ? "Nivel: capitán de la tripulación."
+    : "¡Nivel máximo: eres un Saiyajin otaku!";
+  guardar("otaku_poder", numero);
+}
+document.getElementById("sumar").addEventListener("click", function(){ numero++; actualizar(); });
+document.getElementById("restar").addEventListener("click", function(){ if (numero > 0) { numero--; } actualizar(); });
+
+const formulario = document.getElementById("formulario");
+const mensaje = document.getElementById("mensaje");
+formulario.addEventListener("submit", function(evento){
+  evento.preventDefault();
+  const nombre = document.getElementById("nombre").value.trim();
+  if (nombre.length < 3) {
+    mensaje.innerText = "El nombre debe tener al menos 3 letras.";
+    mensaje.className = "error";
+  } else {
+    mensaje.innerText = "¡Bienvenido, " + nombre + "! Tu pase VIP al Museo Otaku está listo.";
+    mensaje.className = "ok";
+    guardar("otaku_nombre", nombre);
+  }
+});
+
+const imagen = document.getElementById("imagen");
+const nombreAnime = document.getElementById("nombreAnime");
+const datoAnime = document.getElementById("datoAnime");
+let i = 0;
+function mostrar(){
+  ponerImagen(imagen, animes[i]);
+  nombreAnime.innerText = animes[i].n;
+  datoAnime.innerText = animes[i].dato + " · " + animes[i].tag;
+}
+mostrar();
+document.getElementById("btnImagen").addEventListener("click", function(){
+  imagen.classList.add("fade");
+  setTimeout(function(){
+    i = (i + 1) % animes.length;
+    mostrar();
+    imagen.classList.remove("fade");
+  }, 400);
+});
+
+const botonModo = document.getElementById("modo");
+botonModo.addEventListener("click", function(){
+  document.body.classList.toggle("dark");
+  if (document.body.classList.contains("dark")) {
+    document.body.style.backgroundColor = "";
+    botonModo.innerText = "Modo claro";
+    guardar("otaku_modo", "dark");
+  } else {
+    document.body.style.backgroundColor = temas[t].bg;
+    botonModo.innerText = "Modo oscuro";
+    guardar("otaku_modo", "light");
+  }
+});
+
+(function(){
+  const tg = parseInt(leer("otaku_tema"), 10);
+  if (!isNaN(tg) && tg >= 0 && tg < temas.length) {
+    t = tg;
+    document.documentElement.style.setProperty("--a1", temas[t].a1);
+    document.documentElement.style.setProperty("--a2", temas[t].a2);
+    document.body.style.backgroundColor = temas[t].bg;
+  }
+  if (leer("otaku_modo") === "dark") {
+    document.body.classList.add("dark");
+    document.body.style.backgroundColor = "";
+    botonModo.innerText = "Modo claro";
+  }
+  const po = parseInt(leer("otaku_poder"), 10);
+  if (!isNaN(po) && po > 0) { numero = po; actualizar(); }
+  const nom = leer("otaku_nombre");
+  if (nom && nom.length >= 3) {
+    mensaje.innerText = "¡Bienvenido de nuevo, " + nom + "! Tu pase VIP sigue activo.";
+    mensaje.className = "ok";
+  }
+})();
+</script>
+</body>
+</html>
